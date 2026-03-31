@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezwan Parvez Ovi | Geospatial & Climate Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1a14;
+  --cream: #f8f4ee;
+  --green-deep: #1a3d2b;
+  --green-mid: #2d6a4f;
+  --green-light: #52b788;
+  --teal: #3a7d8c;
+  --sand: #c9a96e;
+  --fog: #e8e4dc;
+  --rule: rgba(0,0,0,0.1);
+  --white: #ffffff;
+  --shadow: 0 18px 40px rgba(0,0,0,0.07);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3.5rem;
+  height: 68px;
+  background: rgba(15,26,20,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.68);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green-light); }
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.9));
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(10,20,14,0.96) 0%, rgba(10,20,14,0.78) 42%, rgba(10,20,14,0.26) 100%),
+    radial-gradient(circle at 20% 18%, rgba(82,183,136,0.16), transparent 30%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 4.5rem 5rem;
+  max-width: 980px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(82,183,136,0.15);
+  border: 1px solid rgba(82,183,136,0.35);
+  padding: 0.35rem 0.9rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--green-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s forwards 0.3s;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-light);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.4rem, 6.5vw, 7rem);
+  color: var(--white);
+  line-height: 0.95;
+  margin-bottom: 0.7rem;
+  opacity: 0;
+  animation: fadeUp 0.7s forwards 0.5s;
+}
+.hero-name span {
+  color: var(--green-light);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.6rem;
+  opacity: 0;
+  animation: fadeUp 0.7s forwards 0.65s;
+}
+.hero-desc {
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.75);
+  max-width: 680px;
+  margin-bottom: 2.3rem;
+  opacity: 0;
+  animation: fadeUp 0.7s forwards 0.8s;
+}
+.hero-desc strong { color: var(--green-light); }
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s forwards 0.95s;
+}
+.btn-green, .btn-border {
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  display: inline-block;
+}
+.btn-green {
+  background: var(--green-mid);
+  color: #fff;
+}
+.btn-green:hover {
+  background: var(--green-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(82,183,136,0.3);
+}
+.btn-border {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.38);
+}
+.btn-border:hover {
+  border-color: var(--green-light);
+  color: var(--green-light);
+  transform: translateY(-2px);
+}
+
+.stats-bar {
+  background: var(--green-deep);
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.stat-cell {
+  padding: 2rem 2.2rem;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: var(--green-light);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-lbl {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.48);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 4rem;
+}
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 3.5rem;
+}
+.section-title em {
+  color: var(--green-mid);
+  font-style: italic;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: stretch;
+}
+.about-text p {
+  font-size: 0.97rem;
+  line-height: 1.9;
+  color: #3a3a30;
+  margin-bottom: 1.2rem;
+}
+.about-text strong { color: var(--green-deep); }
+.about-card {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: var(--shadow);
+  background: #173325;
+}
+.about-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,26,20,0.92) 0%, rgba(15,26,20,0.55) 42%, rgba(15,26,20,0.12) 100%);
+}
+.about-highlights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.6rem;
+}
+.highlight {
+  padding: 0.95rem 1rem;
+  border-left: 3px solid var(--green-light);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+}
+.highlight h4 {
+  font-size: 0.9rem;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+.highlight p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.82);
+}
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
+}
+.chip {
+  background: rgba(45,106,79,0.08);
+  border: 1px solid rgba(45,106,79,0.2);
+  padding: 0.36rem 0.82rem;
+  font-size: 0.78rem;
+  color: var(--green-mid);
+  font-weight: 500;
+}
+
+.research-dark {
+  background: var(--ink);
+  padding: 7rem 0;
+}
+.research-dark .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+.research-dark .section-title { color: var(--white); }
+.research-dark .section-label { color: var(--green-light); }
+.rcard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(255,255,255,0.05);
+}
+.rcard {
+  background: #0f1a14;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.rcard:hover { background: #162b20; }
+.rcard-top {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.rcard-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rcard-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,26,20,0.82), rgba(15,26,20,0.18));
+}
+.rcard-body { padding: 2rem; }
+.rcard-type {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--green-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.rcard-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.rcard-desc {
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.58);
+  margin-bottom: 1rem;
+}
+.rcard-tag {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--sand);
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 0.8rem;
+  width: 100%;
+}
+.rcard-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  color: var(--green-light);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rcard-link:hover { color: #fff; }
+
+.exp-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.exp-img-col {
+  position: sticky;
+  top: 92px;
+}
+.exp-panel {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.exp-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exp-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,26,20,0.92), rgba(15,26,20,0.45));
+}
+.exp-panel-inner {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.exp-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.exp-panel p {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.74);
+}
+.exp-panel small {
+  font-family: 'Space Mono', monospace;
+  color: rgba(255,255,255,0.48);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.exp-list { display: flex; flex-direction: column; }
+.exp-item {
+  border-left: 2px solid var(--rule);
+  padding: 0 0 3rem 2rem;
+  position: relative;
+}
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-mid);
+  border: 2px solid var(--cream);
+}
+.exp-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--green-mid);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.exp-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+}
+.exp-org {
+  font-size: 0.85rem;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.exp-duties {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.exp-duties li {
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: #555;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.exp-duties li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green-light);
+}
+
+.pub-section {
+  background: var(--fog);
+  padding: 7rem 0;
+}
+.pub-section .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+.pub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.pub-card {
+  background: var(--white);
+  border-bottom: 3px solid var(--green-mid);
+  padding: 2.5rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: var(--shadow);
+}
+.pub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+.pub-card.under-review { border-bottom-color: var(--sand); }
+.pub-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.pub-status.p { color: var(--green-mid); }
+.pub-status.r { color: var(--sand); }
+.pub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+.pub-meta {
+  font-size: 0.82rem;
+  color: var(--teal);
+  font-style: italic;
+  margin-bottom: 0.55rem;
+}
+.pub-authors {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 0.85rem;
+  line-height: 1.6;
+}
+.pub-doi a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--green-mid);
+  text-decoration: none;
+}
+.pub-doi a:hover { text-decoration: underline; }
+
+.skills-bg {
+  background: var(--white);
+  padding: 7rem 0;
+}
+.skills-bg .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+.skills-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.skills-side {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: var(--shadow);
+}
+.skills-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.skills-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,26,20,0.92), rgba(15,26,20,0.2));
+}
+.skills-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2rem;
+}
+.skills-copy h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+.skills-copy p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.82);
+}
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.sg {
+  background: var(--cream);
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--green-light);
+}
+.sg h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  margin-bottom: 0.8rem;
+}
+.sg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pill {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+.cta-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-deep);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 470px;
+}
+.cta-art {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+}
+.cta-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cta-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15,26,20,0.78), rgba(15,26,20,0.25));
+}
+.cta-content {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cta-label-sm {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--green-light);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.cta-h {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cta-h em { color: var(--green-light); }
+.cta-p {
+  font-size: 0.93rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.68);
+  margin-bottom: 2rem;
+}
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.contact-mini {
+  margin-top: 2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+}
+
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.35);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+}
+footer a {
+  color: var(--green-light);
+  text-decoration: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.vis {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+@media(max-width:900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 1.5rem 4rem; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .section, .research-dark .inner, .pub-section .inner, .skills-bg .inner { padding: 4rem 1.5rem; }
+  .about-grid, .rcard-grid, .pub-grid, .skills-main-grid, .exp-layout, .cta-wrap { grid-template-columns: 1fr; }
+  .exp-img-col { position: static; }
+  .about-card, .skills-side, .exp-panel, .cta-art { min-height: 320px; }
+  footer {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Rezwan Parvez Ovi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=62" alt="Landscape and planning themed background" loading="eager" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse-dot"></span>Open to RA · Scholarship · Fellowship</div>
+    <h1 class="hero-name">Rezwan<br><span>Parvez Ovi</span></h1>
+    <div class="hero-sub">Urban Planner · GIS Analyst · Climate Resilience Researcher</div>
+    <p class="hero-desc">
+      Combining <strong>spatial analysis, remote sensing, and community fieldwork</strong> to study climate vulnerability, service delivery, and urban equity in Bangladesh. Seeking graduate opportunities in <strong>Geography, GIS, Urban Studies, and Climate Research</strong>.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-green">Get in Touch</a>
+      <a href="#research" class="btn-border">My Research</a>
+      <a href="Rezwan_parvez_ovi_CV.pdf" target="_blank" class="btn-border">Download CV</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-cell"><div class="stat-num">2</div><div class="stat-lbl">Research Papers</div></div>
+  <div class="stat-cell"><div class="stat-num">4+</div><div class="stat-lbl">Professional Roles</div></div>
+  <div class="stat-cell"><div class="stat-num">6+</div><div class="stat-lbl">GIS & RS Tools</div></div>
+  <div class="stat-cell"><div class="stat-num">6.5</div><div class="stat-lbl">IELTS Overall</div></div>
+</div>
+
+<div id="about" class="section">
+  <div class="reveal"><div class="section-label">01 — About</div></div>
+  <h2 class="section-title reveal reveal-d1">Research, Planning,<br><em>and Spatial Thinking</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am an Urban and Rural Planning graduate from <strong>Khulna University</strong> with academic and professional experience in urban planning, GIS, remote sensing, climate vulnerability, and infrastructure-related field research.</p>
+      <p>My published research evaluated <strong>e-service delivery performance in Union Digital Centers</strong> using the Composite Indexing Method, while my ongoing work investigates <strong>climate-induced livelihood vulnerability in coastal Bangladesh</strong> using the Livelihood Vulnerability Index.</p>
+      <p>Professionally, I have worked on municipal planning, traffic impact assessment, GIS database preparation, spatial analysis, and stakeholder consultation across several planning and consultancy roles in Bangladesh.</p>
+      <div class="about-chips">
+        <span class="chip">Urban Governance</span>
+        <span class="chip">Spatial Analysis</span>
+        <span class="chip">Climate Vulnerability</span>
+        <span class="chip">Remote Sensing</span>
+        <span class="chip">Traffic Planning</span>
+        <span class="chip">Community Research</span>
+      </div>
+    </div>
+    <div class="about-card reveal reveal-d2">
+      <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1100&q=60" alt="Geospatial planning and map research visual" loading="lazy" decoding="async">
+      <div class="about-highlights">
+        <div class="highlight">
+          <h4>Education</h4>
+          <p>BSc in Urban and Rural Planning, Khulna University, Bangladesh.</p>
+        </div>
+        <div class="highlight">
+          <h4>Current Role</h4>
+          <p>Urban Planner at Development Design Consultants Ltd (DDC), Dhaka.</p>
+        </div>
+        <div class="highlight">
+          <h4>Research Interest</h4>
+          <p>Climate resilience, spatial inequality, GIS-based planning, and people-centered urban transformation.</p>
+        </div>
+        <div class="highlight">
+          <h4>Tools</h4>
+          <p>ArcGIS, QGIS, Google Earth Engine, SPSS, Python, AutoCAD, SketchUp, and field survey tools.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="research-dark" id="research">
+  <div class="inner">
+    <div class="reveal"><div class="section-label">02 — Research</div></div>
+    <h2 class="section-title" style="margin-bottom:3rem;">Key Areas of<br><em style="color:var(--green-light)">Work and Inquiry</em></h2>
+    <div class="rcard-grid">
+      <div class="rcard reveal">
+        <div class="rcard-top"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=58" alt="Coastal climate research" loading="lazy" decoding="async"></div>
+        <div class="rcard-body">
+          <div class="rcard-type">Submitted Research</div>
+          <h3 class="rcard-title">Climate-Induced Livelihood Vulnerability in Coastal Bangladesh</h3>
+          <p class="rcard-desc">A comparative study of Sundarban and Mithakhali unions using the Livelihood Vulnerability Index to understand exposure, sensitivity, and adaptive capacity in hazard-prone coastal communities.</p>
+          <div class="rcard-tag">Climate and Development · Taylor &amp; Francis · Submitted</div>
+        </div>
+      </div>
+      <div class="rcard reveal reveal-d1">
+        <div class="rcard-top"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=58" alt="Digital data and geospatial analysis" loading="lazy" decoding="async"></div>
+        <div class="rcard-body">
+          <div class="rcard-type">Published</div>
+          <h3 class="rcard-title">Performance Evaluation of E-Service Delivery of Union Digital Centers</h3>
+          <p class="rcard-desc">Evaluated service functionality, availability, and quality across two Union Digital Centers using a composite indexing approach and identified gaps in digital service delivery at the local level.</p>
+          <div class="rcard-tag">Information Development · SAGE</div>
+          <a href="https://doi.org/10.1177/02666669231153230" target="_blank" class="rcard-link">View Paper →</a>
+        </div>
+      </div>
+      <div class="rcard reveal reveal-d2">
+        <div class="rcard-top"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=58" alt="Urban planning and infrastructure" loading="lazy" decoding="async"></div>
+        <div class="rcard-body">
+          <div class="rcard-type">Professional Practice</div>
+          <h3 class="rcard-title">Municipal Planning, GIS Mapping, and Resilient Infrastructure Support</h3>
+          <p class="rcard-desc">Worked on planning support, community consultations, feasibility studies, drainage and service issues, and GIS-based analysis for urban development and municipal governance projects.</p>
+          <div class="rcard-tag">Bangladesh Municipal Projects · 2024–Present</div>
+        </div>
+      </div>
+      <div class="rcard reveal reveal-d3">
+        <div class="rcard-top"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=58" alt="Earth observation and remote sensing" loading="lazy" decoding="async"></div>
+        <div class="rcard-body">
+          <div class="rcard-type">Future Direction</div>
+          <h3 class="rcard-title">Geospatial Methods for Climate Adaptation and Spatial Equity</h3>
+          <p class="rcard-desc">Interested in advancing research on climate risk, accessibility, and urban inequality using remote sensing, GIS, composite indicators, and spatial modeling for Global South cities.</p>
+          <div class="rcard-tag">Prospective Graduate Research Path</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="experience" class="section">
+  <div class="reveal"><div class="section-label">03 — Experience</div></div>
+  <h2 class="section-title reveal reveal-d1">Professional Journey<br><em>Across Planning and GIS</em></h2>
+  <div class="exp-layout">
+    <div class="exp-img-col reveal">
+      <div class="exp-panel">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=60" alt="Fieldwork and planning survey" loading="lazy" decoding="async">
+        <div class="exp-panel-inner">
+          <div>
+            <h3>Field-driven planning with a strong GIS foundation.</h3>
+            <p>My work combines stakeholder consultation, site inspection, data verification, mapping, spatial analysis, and report support across urban planning and consultancy projects.</p>
+          </div>
+          <small>Dhaka · Khulna · Municipal & Regional Contexts</small>
+        </div>
+      </div>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-period">Nov 2025 – Present</div>
+        <div class="exp-role">Urban Planner</div>
+        <div class="exp-org">Development Design Consultants Ltd (DDC)</div>
+        <ul class="exp-duties">
+          <li>Facilitating FGDs and community consultations to identify municipal issues, service gaps, and equity concerns.</li>
+          <li>Supporting resilient and gender-responsive infrastructure planning for roads, drainage, water supply, sanitation, and public spaces.</li>
+          <li>Conducting fieldwork, data verification, site inspection, and GIS-based spatial analysis for feasibility studies.</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal reveal-d1">
+        <div class="exp-period">Mar 2025 – Aug 2025</div>
+        <div class="exp-role">Assistant Urban Planner</div>
+        <div class="exp-org">Pixascape</div>
+        <ul class="exp-duties">
+          <li>Worked on traffic impact assessments for urban and regional development projects.</li>
+          <li>Coordinated field operations, stakeholder consultations, site inspections, and data verification.</li>
+          <li>Used GIS tools for mapping, visualization, and planning support.</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal reveal-d2">
+        <div class="exp-period">Sep 2024 – Feb 2025</div>
+        <div class="exp-role">Assistant Town Planner</div>
+        <div class="exp-org">SurveyTech Consultancy Ltd</div>
+        <ul class="exp-duties">
+          <li>Prepared GIS databases from primary and secondary data sources.</li>
+          <li>Handled mouza map georeferencing and topographic data correction.</li>
+          <li>Supported coordination and monitoring of fieldwork.</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal reveal-d3">
+        <div class="exp-period">2022 – 2023</div>
+        <div class="exp-role">GIS Analyst</div>
+        <div class="exp-org">Geo Smart Planning</div>
+        <ul class="exp-duties">
+          <li>Contributed to feasibility studies, stakeholder analysis, surveys, FGDs, and KIIs using Kobo Toolbox and GPS data.</li>
+          <li>Supported Local Adaptation Pathway of Actions (LAPA) consultancy work through data collection, GIS analysis, and report preparation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pub-section" id="publications">
+  <div class="inner">
+    <div class="reveal"><div class="section-label">04 — Publications</div></div>
+    <h2 class="section-title reveal reveal-d1">Research Output<br><em>and Manuscript Work</em></h2>
+    <div class="pub-grid">
+      <div class="pub-card reveal">
+        <div class="pub-status p">● Published · 2024</div>
+        <div class="pub-title">Performance evaluation of e-service delivery of union digital centers at the local level using composite indexing method</div>
+        <div class="pub-meta">Information Development, 40(4), 620–634 · SAGE Publications</div>
+        <div class="pub-authors">Ovi, R. P., Rana, M. S., Jodder, P. K., Sarkar, B.</div>
+        <div class="pub-doi"><a href="https://doi.org/10.1177/02666669231153230" target="_blank">doi.org/10.1177/02666669231153230 →</a></div>
+      </div>
+      <div class="pub-card under-review reveal reveal-d1">
+        <div class="pub-status r">● Submitted Manuscript</div>
+        <div class="pub-title">Climate-induced livelihood vulnerability and its household-level determinants in coastal Bangladesh</div>
+        <div class="pub-meta">Climate and Development · Taylor &amp; Francis</div>
+        <div class="pub-authors">Comparative analysis of Sundarban and Mithakhali unions using the Livelihood Vulnerability Index.</div>
+        <div class="pub-doi" style="color:#999;font-family:'Space Mono',monospace;font-size:0.62rem;">DOI pending</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="skills-bg" id="skills">
+  <div class="inner">
+    <div class="reveal"><div class="section-label">05 — Skills</div></div>
+    <h2 class="section-title reveal reveal-d1">Methods, Tools,<br><em>and Technical Strengths</em></h2>
+    <div class="skills-main-grid">
+      <div class="skills-side reveal">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=60" alt="Satellite geospatial technology" loading="lazy" decoding="async">
+        <div class="skills-copy">
+          <h3>Technical Profile</h3>
+          <p>I work across GIS mapping, remote sensing, field-based data collection, statistical analysis, and urban planning support. My experience combines practical planning tasks with research-oriented spatial analysis and reporting.</p>
+        </div>
+      </div>
+      <div class="skill-groups reveal reveal-d1">
+        <div class="sg">
+          <h4>GIS & Remote Sensing</h4>
+          <div class="sg-pills">
+            <span class="pill">ArcGIS</span><span class="pill">QGIS</span><span class="pill">Google Earth Engine</span><span class="pill">Geo-referencing</span>
+          </div>
+        </div>
+        <div class="sg">
+          <h4>Analysis & Research</h4>
+          <div class="sg-pills">
+            <span class="pill">SPSS</span><span class="pill">Python</span><span class="pill">Composite Indexing</span><span class="pill">LVI</span><span class="pill">Survey Analysis</span>
+          </div>
+        </div>
+        <div class="sg">
+          <h4>Field & Planning Work</h4>
+          <div class="sg-pills">
+            <span class="pill">FGD</span><span class="pill">KII</span><span class="pill">Stakeholder Consultation</span><span class="pill">Traffic Assessment</span>
+          </div>
+        </div>
+        <div class="sg">
+          <h4>Design & Documentation</h4>
+          <div class="sg-pills">
+            <span class="pill">AutoCAD</span><span class="pill">SketchUp</span><span class="pill">MS Office</span><span class="pill">LaTeX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-wrap" id="contact">
+  <div class="cta-art"><img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1200&q=60" alt="Nature and research themed landscape" loading="lazy" decoding="async"></div>
+  <div class="cta-content">
+    <div class="cta-label-sm">Open to Opportunities</div>
+    <h2 class="cta-h">Let’s Build<br><em>Something Meaningful</em></h2>
+    <p class="cta-p">I am open to graduate opportunities, research collaboration, planning work, GIS consulting, and academic networking in geography, geospatial science, urban studies, and climate resilience.</p>
+    <div class="cta-btns">
+      <a href="mailto:rezwanparvezovi@gmail.com" class="btn-green">Email Me</a>
+      <a href="https://www.linkedin.com/in/rezwanparvezovi8961" class="btn-border" target="_blank">LinkedIn</a>
+      <a href="Rezwan_parvez_ovi_CV.pdf" class="btn-border" target="_blank">Download CV</a>
+    </div>
+    <p class="contact-mini">rezwanparvezovi@gmail.com · +8801521211441 · Dhaka, Bangladesh</p>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Rezwan Parvez Ovi · Urban Planner & Geospatial Researcher</span>
+  <span>Bangladesh Institute of Planners · Associate Member</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('vis');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
